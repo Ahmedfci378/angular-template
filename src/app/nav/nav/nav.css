@@ -1,0 +1,35 @@
+/* /* .navbar,
+.navbar .nav-link {
+  color: #fff !important;
+} */
+
+.navbar .nav-link.active {
+  font-weight: 600;
+  border-bottom: 2px solid rgb(238, 211, 60);
+  color: #fff;
+
+
+
+} 
+.navbar {
+  position: fixed;   /* يثبت في أعلى الصفحة */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;     /* أعلى من أي محتوى تاني */
+  background: transparent;  /* شفاف */
+  box-shadow: none;         /* لو فيه ظل افتراضي */
+}
+.nav-link{
+  color: #fff;
+  margin: 0 50px; /* 👈 المسافة بين كل لينك */
+  font-family: 'Georgia', serif;
+
+}
+.nav-link:hover{
+  background-color: rgba(238, 211, 60, 0.3); 
+
+  color: #fff;
+  margin: 0 50px; /* 👈 المسافة بين كل لينك */
+
+}

@@ -22,8 +22,12 @@
               }
             ],
             "styles": [
-              "src/styles.css"
-            ]
+              "src/styles.css",
+              "./node_modules/bootstrap/dist/css/bootstrap.min.css"
+
+            ],
+            "scripts": ["./node_modules/bootstrap/dist/js/bootstrap.bundle.js"]
+        
           },
           "configurations": {
             "production": {
@@ -81,5 +85,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "d4baa723-fbec-4a65-abca-54aa5d39ccd6"
   }
 }

@@ -1,0 +1,38 @@
+<div class="hero-text">
+  <p
+    class="hero-title"
+    [style.transform]="heroTransform()"
+    [style.opacity]="showTitle() ? '1' : '0'">
+    GET IN
+  </p>
+
+  <button class="hero-btn" (click)="openModal()">Contact us</button>
+
+  <p
+    class="hero-title1"
+    [style.transform]="heroTransform()"
+    [style.opacity]="showTitle() ? '1' : '0'">
+    TOUCH
+  </p>
+</div>
+
+
+  
+  <div class="hero-images">
+    <img #leftImg class="left-img" src="https://cdn.prod.website-files.com/68ad5cdf65e2fb3ca48d8e30/68b295bf1a0f0ede927fd704_iam_os_er0xcvvp96w_unsplash%20(1).webp" alt="">
+    <img #rightImg class="right-img" src="https://cdn.prod.website-files.com/68ad5cdf65e2fb3ca48d8e30/68b295bf4daa71faf03433e2_birmingham_museums_trust_sjr8ldyef7k_unsplash.webp" alt="">
+  </div>
+
+  <div class="modal-overlay" *ngIf="showModal">
+    <div class="modal">
+      <h2>Contact Us</h2>
+  
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="Message"></textarea>
+  
+      <button class="submit-btn">Send</button>
+      <button class="close-btn" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+  

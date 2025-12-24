@@ -1,0 +1,224 @@
+/* ================= HERO ================= */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.symbol {
+  position: fixed;       /* نسخّرها فوق الباقي */
+  top: 10px;                /* المسافة من أعلى الصفحة، ممكن تعدل الرقم */
+  left: 50%;                /* في منتصف الصفحة أفقياً */
+  transform: translateX(-50%); /* لضبط المنتصف بالضبط */
+  width: 80px;              /* حجم صغير جداً */
+  height: auto;             /* يحافظ على نسبة الطول للعرض */
+  z-index: 5;     
+}
+
+.symbol img {
+  width: 70%;              /* تأخذ حجم العنصر الأب */
+  height: auto;
+  filter: brightness(0) invert(1);}
+
+.hero {
+  position: relative;
+  height: 300vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+}
+
+/* overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* المحتوى ثابت */
+.hero-content {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  max-width: 100%;
+}
+
+/* ================= SWITCH AREA ================= */
+.hero-switch {
+  position: relative;
+  width: 100%;
+  min-height: 140vh;
+  perspective: 1400px;
+  margin-bottom: 10px;
+}
+
+/* عنصر التقليب (باب) */
+/* العنصر الأساسي */
+.switch-item {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  min-height: 140vh;
+
+  /* ❌ الغينا transform */
+  transform: translateX(-50%);
+  opacity: 0;
+
+  transition: opacity 1.6s ease; /* fade ناعم */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 1;
+}
+
+/* العنصر النشط */
+.switch-item.active {
+  opacity: 1;
+  z-index: 2; /* فوق الباقي */
+}
+
+
+/* الصور */
+.switch-item img {
+  width: 40vw;
+  max-width: 700px;
+  margin-top: 300px;
+  border: 12px solid rgb(247, 239, 239);
+  height: 320px;
+
+  backface-visibility: hidden; /* مش ضروري للتدوير دلوقتي */
+  transition: opacity 1.6s ease; /* fade للصور */
+  opacity: 0;
+}
+
+/* الصور في العنصر النشط تظهر */
+.switch-item.active img {
+  opacity: 1;
+}
+
+
+/* النص تحت الصور */
+.switch-item p {
+  max-width: 650px;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 30px;      /* المسافة من الصورة */
+  margin-bottom: 30px;   /* المسافة من الزر، ضاعف حسب الحاجة */
+  text-align: center;
+  display: block;
+}
+
+
+.intro-text {
+  width: 100%;
+  min-height: 160vh;
+  padding: 20vh 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6vh;
+  margin-top: 50px;
+}
+
+/* العنوان */
+.intro-title {
+  font-size: 100px;        /* 👈 هيكبر فعلاً */
+  font-weight: 400;
+  line-height: 0.85;
+  margin: 0;
+  color: rgb(243, 235, 235);
+  text-align: center;
+  margin-top: 200px;
+  white-space: nowrap;    /* يمنع التكسير الغلط */
+  font-family: 'Georgia', serif;
+  opacity: 1;
+  transform: translateX(-180px) scale(0.85);
+  transform-origin: left center;
+  will-change: opacity, transform;
+}
+
+.switch-item.active .intro-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.intro-title span {
+  display: block;         /* 👈 سطرين تحت بعض */
+}
+
+ .switch-item .intro-desc {
+  display: flex;
+  flex-wrap: nowrap;           /* 👈 خلي العنصر الرئيسي block */
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;      /* يسمح بانكسار الكلمات */
+  line-height: 1.2;
+}
+
+ .switch-item .intro-desc span {
+  display: block;           /* 👈 السطر لكل span */
+  margin-bottom: 10px;      /* مسافة بين السطور */
+}
+
+
+
+
+
+/* الزر */
+.hero-btn {
+  margin-top: 40px;       /* مسافة من النص / الصور */
+  padding: 14px 34px;
+  border-radius: 30px;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: rgb(248, 244, 244);
+  transition: 0.3s;
+  background: transparent;
+
+  border: 1px solid #fff;
+
+  position: sticky;       /* 👈 يبقى ثابت بالنسبة للـ container */
+  bottom: 25px;           /* المسافة من أسفل الشاشة */
+  z-index: 10;
+}
+
+.hero-btn:hover {
+  background: #fff;
+  color: rgb(12, 12, 12);
+  border: 1px solid #fff;
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero-switch {
+    height: 80vh;
+  }
+
+  .switch-item img {
+    width: 90%;
+  }
+
+  .intro-title {
+    /* font-size: 15vw;   */
+    white-space: normal; /* السماح بتقسيم الأسطر */
+  }
+}

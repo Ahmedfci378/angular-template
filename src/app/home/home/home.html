@@ -1,0 +1,51 @@
+
+<div class="hero" [style.backgroundImage]="'url(' + imgUrl + ')'">
+
+
+  <div class="symbol" >
+    <img  src="https://cdn.prod.website-files.com/68ad5cdf65e2fb3ca48d8e30/68b12618864d1300cd795ddb_vector.webp" alt="">
+  </div>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-switch">
+
+      <!-- INTRO TEXT -->
+      <div class="switch-item" [class.active]="activeIndex === 0">
+        <div class="intro-text">
+          <h1 class="intro-title">
+            <span>WHERE ART LIVES</span>
+            
+
+            <span>BEYOND TIME</span>            
+          </h1>
+          
+          
+          <p class="intro-desc">
+            <span> A gallery where imagination, emotion, and stories come alive </span>
+            <br>
+          <span> through every artwork.</span>
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- IMAGES -->
+      <div
+        class="switch-item"
+        *ngFor="let item of items; let i = index"
+        [class.active]="activeIndex === i + 1"
+      >
+        <img [src]="item.img" alt="">
+        <p>{{ item.text }}</p>
+        <br>
+        
+      </div>
+
+    </div>
+
+    <button class="hero-btn">Discover The Art</button>
+  </div>
+</div>

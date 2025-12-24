@@ -1,0 +1,246 @@
+html, body {
+    margin: 0;
+    height: 100%;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+    font-family:Helvetica;
+    perspective: none;
+
+  }
+  
+  .hero-text {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 2vh;
+    position: relative;
+    background-color: #000; /* خلفية سوداء */
+    perspective: 800px; /* اختياري */
+    transform: none;
+
+
+
+  }
+  
+  .hero-title {
+    display: inline-block;
+    font-size: 12vw;
+    font-weight: 20;
+    color: #fff;
+    font-family: 'Georgia', serif;
+    margin-top: 150px;
+    transition:
+      transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+      opacity 1.2s ease-in-out;
+    
+    transform-origin: center bottom;
+  }
+  .hero-title1{
+    display: inline-block;
+    font-size: 12vw;
+    font-weight: 20;
+    color: #fff;
+    font-family: 'Georgia', serif;
+    margin-bottom: 150px;
+    transition:
+      transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+      opacity 1.2s ease-in-out;
+    
+    transform-origin: center bottom;
+
+  }
+  
+  
+  
+  /* .hero-title.show {
+    transform: rotateY(0deg);
+   
+    opacity: 1;
+
+  } */
+  
+  
+  
+  .hero-btn {
+    padding: 14px 34px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: #111;
+    color: #fff;
+    transition: 0.3s;
+    border: 1px solid #fff;
+    background-color: transparent;
+  }
+
+ 
+  
+  
+  
+  .hero-btn:hover {
+    background: #fff;
+    color: #000;
+    border: 1px solid #fff;
+  }
+
+  
+  
+  
+  /* body {
+    perspective: 800px;
+  } */
+  
+  .left-img, .right-img {
+    position: fixed;
+    width: 15vw;
+    max-width: 400px;
+    opacity: 0;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    z-index: 10;
+    border:12px solid  #fff;
+
+    transition:
+      transform 3s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 2s ease;
+  }
+  
+  /* ===== البداية (لفة كاملة + ميل) ===== */
+  .left-img {
+    top: 10%;
+    left: 5%;
+    transform-origin: left center;
+    transform:
+      translateZ(-1200px)
+      scale(0.12)
+      rotateY(300deg)   /* لفة قوية */
+      rotateZ(-25deg)   /* ميل */
+      rotateX(10deg);   /* عمق */
+  }
+  
+  .right-img {
+    bottom: 10%;
+    right: 5%;
+    transform-origin: right center;
+    transform:
+      translateZ(-1200px)
+      scale(0.12)
+      rotateY(-300deg)
+      rotateZ(25deg)
+      rotateX(10deg);
+  }
+  
+  /* ===== بعد التثبيت (مايلة شوية) ===== */
+  .left-img.enter {
+    opacity: 1;
+    transform:
+      translateZ(0)
+      scale(1)
+      rotateY(0deg)
+      rotateZ(-8deg)    /* الميل النهائي */
+      rotateX(0deg);
+  }
+  
+  .right-img.enter {
+    opacity: 1;
+    transform:
+      translateZ(0)
+      scale(1)
+      rotateY(0deg)
+      rotateZ(8deg)
+      rotateX(0deg);
+  }
+  
+  
+  
+  
+  
+  /* ===== Modal ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999999;
+    inset: 0;
+    transform: none !important;
+
+  }
+  
+  .modal {
+    background: #000;
+    border: 1px solid #fff;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: scaleIn 0.4s ease;
+    margin: auto;
+    transform: none !important;
+
+  }
+  
+  .modal h2 {
+    margin: 0;
+    text-align: center;
+  }
+  
+  .modal input,
+  .modal textarea {
+    background: #111;
+    border: 1px solid #444;
+    padding: 10px;
+    color: #fff;
+  }
+  
+  .modal textarea {
+    resize: none;
+    height: 100px;
+  }
+  
+  .submit-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+  }
+  
+  .close-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 25vw; }
+    .left-img, .right-img { width: 45vw; }
+  }
+  

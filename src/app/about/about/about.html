@@ -1,0 +1,52 @@
+<section class="who-we-are">
+
+    <p class="section-title">Who We Are</p> <!-- العنوان موجود -->
+  
+    <!-- Top Row -->
+    <div class="images-row top-row">
+      <div class="img-box img-1 fade-in" (click)="openLightbox(imgUrl)">
+        <div class="img-frame">
+          <img [src]="imgUrl" alt="">
+        </div>
+        <div class="overlay"></div>
+      </div>
+  
+      <div class="img-box img-2 fade-in delay-1" (click)="openLightbox(imgUrl2)">
+        <div class="img-frame">
+          <img [src]="imgUrl2" alt="">
+        </div>
+        <div class="overlay"></div>
+      </div>
+    </div>
+  
+    <!-- Bottom Row -->
+    <div class="images-row bottom-row">
+      <div class="img-box img-3 fade-in" (click)="openLightbox(imgUrl3)">
+        <div class="img-frame">
+          <img [src]="imgUrl3" alt="">
+        </div>
+        <div class="overlay"></div>
+      </div>
+  
+      <div class="img-box img-4 fade-in delay-1" (click)="openLightbox(imgUrl4)">
+        <div class="img-frame">
+          <img [src]="imgUrl4" alt="">
+        </div>
+        <div class="overlay"></div>
+      </div>
+  
+      <div class="img-box img-5 fade-in delay-2" (click)="openLightbox(imgUrl5)">
+        <div class="img-frame">
+          <img [src]="imgUrl5" alt="">
+        </div>
+        <div class="overlay"></div>
+      </div>
+    </div>
+  
+    <!-- Lightbox Overlay داخل نفس الصفحة -->
+    <div class="lightbox" *ngIf="lightboxImg" (click)="closeLightbox()">
+      <img [src]="lightboxImg" alt="">
+    </div>
+  
+  </section>
+  

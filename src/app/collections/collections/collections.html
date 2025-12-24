@@ -1,0 +1,74 @@
+<!-- الجزء العلوي -->
+<div class="page">
+    <div class="collection-container">
+      <div class="collection-container-title">
+        <p class="title">EVERY COLLECTION </p>
+        <p class="title">HAS A JOURNEY</p>
+      </div>
+      <p class="description">Every collection carries not just colors and forms, but a narrative waiting to be felt.</p>
+    </div>
+  </div>
+  
+  <!-- section الصور -->
+  <section #section class="horizontal-section"[style.--bg-image]="'url(' + items[currentIndex()].src + ')'"
+  >
+    <div class="image-wrapper">
+      <div *ngFor="let item of items; let i = index"
+           class="card"
+           [style.opacity]="getImageProgress(i)"
+            [style.transform]="'scale(' + (1.6 - getImageProgress(i) * 0.8) + ')'"
+
+           [style.left.%]="i % 2 === 0 ? 10 : 60">
+        <img [src]="item.src" [alt]="item.alt">
+        <p class="card-title">{{ item.title }}</p>
+      <p class="card-subtitle">{{ item.subtitle }}</p>
+      </div>
+    </div>
+  
+    <div class="progress-container">
+      <div class="progress-bar" [style.width.%]="progress()"></div>
+    </div>
+  </section>
+
+  <section class="artist-section"
+         [class.visible]="artistVisible()">
+         <div class="artist-section-title">
+           <h1 class="artist-title">THE ARTIST BEHIND
+            <br> 
+            THE COLLECTION</h1>
+
+         </div>
+
+  <img
+    class="artist-image"
+    src="https://cdn.prod.website-files.com/68ad5cdf65e2fb3ca48d8e30/68c914e61875c268a815294b_images_1%20(2).webp"
+    alt="Leonardo da Vinci">
+
+  <p class="artist-name">Leonardo da Vinci</p>
+
+  <p class="artist-description">
+    Leonardo da Vinci was a Renaissance polymath celebrated for his genius in art, science, and invention, whose masterpieces like the Mona Lisa and The Last Supper continue to inspire the world.
+  </p>
+</section>
+
+
+<section class="faq-section">
+    <h2 class="faq-title">GOT QUESTIONS? <br> WE’VE GOT ANSWERS</h2>
+  
+    <div class="faq-item"
+         *ngFor="let faq of faqs; let i = index"
+         (click)="toggleFaq(i)"
+         [class.active]="activeFaq() === i">
+  
+      <div class="faq-question">
+        {{ faq.question }}
+        <span class="icon">{{ activeFaq() === i ? '▼' : '▶' }}
+        </span>
+      </div>
+  
+      <div class="faq-answer" *ngIf="activeFaq() === i">
+        {{ faq.answer }}
+      </div>
+    </div>
+  </section>
+  
